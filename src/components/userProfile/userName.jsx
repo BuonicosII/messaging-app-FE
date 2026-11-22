@@ -34,23 +34,33 @@ export default function UserName({
       setEditPwd(false);
     } else {
       try {
-        await fetch(`http://${import.meta.env.VITE_BACKEND}/users/username`, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${JSON.parse(
-              localStorage.getItem("token"),
-            )}`,
+        const json = await fetch(
+          `http://${import.meta.env.VITE_BACKEND}/users/username`,
+          {
+            method: "PUT",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${JSON.parse(
+                localStorage.getItem("token"),
+              )}`,
+            },
+            body: JSON.stringify({
+              username: document.querySelector("#username").value,
+            }),
           },
-          body: JSON.stringify({
-            username: document.querySelector("#username").value,
-          }),
-        });
-        setEditUsrnm(false);
-        setEditAvtr(false);
-        setEditPwd(false);
+        );
 
-        navigate("/profile");
+        const res = await json.json();
+
+        if (Array.isArray(res)) {
+          setuserNameErrMsg(res[0]);
+          console.log(res[0].msg);
+        } else {
+          setEditUsrnm(false);
+          setEditAvtr(false);
+          setEditPwd(false);
+          navigate("/profile");
+        }
       } catch (error) {
         console.log(error);
       }

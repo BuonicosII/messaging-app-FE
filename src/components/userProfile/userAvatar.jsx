@@ -10,10 +10,14 @@ export default function UserAvatar({
   setEditAvtr,
   setEditPwd,
 }) {
-  const [userNameErrMsg, setuserNameErrMsg] = useState();
+  const [avatarErrMsg, setAvatarErrMsg] = useState();
   const navigate = useNavigate();
   async function avatarSubmit(e) {
     e.preventDefault();
+
+    if (avatarErrMsg !== null) {
+      setAvatarErrMsg(null);
+    }
 
     const formData = new FormData();
     formData.append("files", e.target.files?.[0] || null);
@@ -21,18 +25,28 @@ export default function UserAvatar({
     setEditUsrnm(false);
     setEditAvtr(true);
     try {
-      await fetch(`http://${import.meta.env.VITE_BACKEND}/users/avatar`, {
-        method: "POST",
-        headers: {
-          //"Content-Type": "application/json",
-          Authorization: `Bearer ${JSON.parse(localStorage.getItem("token"))}`,
+      const json = await fetch(
+        `http://${import.meta.env.VITE_BACKEND}/users/avatar`,
+        {
+          method: "POST",
+          headers: {
+            //"Content-Type": "application/json",
+            Authorization: `Bearer ${JSON.parse(localStorage.getItem("token"))}`,
+          },
+          body: formData,
         },
-        body: formData,
-      });
+      );
 
-      setEditAvtr(false);
+      const res = await json.json();
 
-      navigate("/profile");
+      if (Array.isArray(res)) {
+        setAvatarErrMsg(res[0]);
+        setEditAvtr(false);
+        console.log(res[0].msg);
+      } else {
+        setEditAvtr(false);
+        navigate("/profile");
+      }
     } catch (error) {
       console.log(error);
     }

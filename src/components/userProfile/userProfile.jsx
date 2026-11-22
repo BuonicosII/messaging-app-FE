@@ -4,6 +4,7 @@ import Header from "../headers/header";
 import style from "./userProfile.module.css";
 import UserName from "./userName";
 import UserAvatar from "./userAvatar";
+import PasswordChange from "./passwordChange";
 
 export default function Profile() {
   const user = useLoaderData();
@@ -37,30 +38,12 @@ export default function Profile() {
                 setEditPwd={setEditPwd}
               />
             </div>
-            {!editPwd ? (
-              <button
-                onClick={() => {
-                  setEditPwd(!editPwd);
-                  setEditUsrnm(false);
-                  setEditAvtr(false);
-                }}
-              >
-                Change Password
-              </button>
-            ) : (
-              <form>
-                <input type="passsword" name="oldPassword" id="oldPassword" />
-                <label htmlFor="password">Password</label>
-                <input type="password" id="password" name="password" />
-                <label htmlFor="passwordConfirm">Password Confirm</label>
-                <input
-                  type="password"
-                  id="passwordConfirm"
-                  name="passwordConfirm"
-                />
-                <button type="submit">Submit</button>
-              </form>
-            )}
+            <PasswordChange
+              editPwd={editPwd}
+              setEditUsrnm={setEditUsrnm}
+              setEditAvtr={setEditAvtr}
+              setEditPwd={setEditPwd}
+            />
           </div>
         </div>
       </main>
