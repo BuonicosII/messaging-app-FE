@@ -1,6 +1,7 @@
 import style from "./header.module.css";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import DropDownMenu from "./dropDownMenu";
 
 export default function Header({ user }) {
   const [open, setOpen] = useState(false);
@@ -9,7 +10,14 @@ export default function Header({ user }) {
       <header>
         <Link to="/profile">
           <div id={style.userInfo}>
-            <img src={user.avatar} alt="" />
+            <img
+              src={
+                user.avatar !== "" && user.avatar
+                  ? user.avatar
+                  : "https://cdn.openinary.dev/b/9758b483-0c6e-4833-97cb-8170374437a3/t/w_200,h_200,c_fill/products/clarity--avatar-solid.png"
+              }
+              alt=""
+            />
             <span>{user.username}</span>
           </div>
         </Link>
@@ -41,6 +49,13 @@ export default function Header({ user }) {
             />
           )}
         </svg>
+        {!open ? (
+          <></>
+        ) : (
+          <>
+            <DropDownMenu />
+          </>
+        )}
       </header>
     </>
   );

@@ -1,14 +1,17 @@
 import { useLoaderData, Link } from "react-router-dom";
 import { useState } from "react";
 import CurrentConversation from "../currentConversation/currentConversation";
-import Header from "../headers/header";
+import Header from "../header/header";
 import style from "./home.module.css";
 
 export default function Home() {
+  console.log(useLoaderData());
   const user = useLoaderData()[0];
   const userConversations = useLoaderData()[1];
   const [currentConversationId, setCurrentConversationId] = useState(
-    userConversations?.[0].conversationId,
+    userConversations === null || userConversations.length === 0
+      ? null
+      : userConversations[0].conversationId,
   );
 
   if (user) {
@@ -17,21 +20,28 @@ export default function Home() {
         <Header user={user} />
         <main>
           <div id={style.leftpanel}>
-            {userConversations.map((conversation) => {
-              return (
-                <div
-                  className={style.conversationDiv}
-                  onClick={() => {
-                    setCurrentConversationId(conversation.conversationId);
-                  }}
-                  key={conversation.id}
-                >
-                  {conversation.name ?? conversation.username}
-                </div>
-              );
-            })}
+            {!currentConversationId ||
+              userConversations.map((conversation) => {
+                return (
+                  <div
+                    className={style.conversationDiv}
+                    onClick={() => {
+                      setCurrentConversationId(conversation.conversationId);
+                    }}
+                    key={conversation.id}
+                  >
+                    {conversation.name ?? conversation.username}
+                  </div>
+                );
+              })}
           </div>
-          <CurrentConversation currentConversationId={currentConversationId} />
+          {!currentConversationId ? (
+            <span>Find your friends and start a convo</span>
+          ) : (
+            <CurrentConversation
+              currentConversationId={currentConversationId}
+            />
+          )}
         </main>
       </>
     );

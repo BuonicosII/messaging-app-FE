@@ -1,6 +1,6 @@
 import { useLoaderData, Link, Form } from "react-router-dom";
 import { useState } from "react";
-import Header from "../headers/header";
+import Header from "../header/header";
 import style from "./userProfile.module.css";
 import UserName from "./userName";
 import UserAvatar from "./userAvatar";
